@@ -28,7 +28,7 @@ jobs:
         run: |
           mkdir -p _site/assets
           cp index.html _site/index.html
-          cp robots.txt sitemap.xml _site/
+          cp robots.txt sitemap.xml googleb76c94f84bc21cf5.html _site/
           cp -r assets/screenshots _site/assets/
           cp assets/banner.svg _site/assets/
 
