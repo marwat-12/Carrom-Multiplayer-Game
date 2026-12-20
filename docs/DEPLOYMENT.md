@@ -51,6 +51,9 @@ server restarts.
 
 ## Render Full Multiplayer
 
+**Live service:** https://carrom-multiplayer-lgvd.onrender.com  
+**Health check:** https://carrom-multiplayer-lgvd.onrender.com/health
+
 The included `render.yaml` is a Render Blueprint for the full Node.js server.
 
 1. Push or fork this repository on GitHub.
