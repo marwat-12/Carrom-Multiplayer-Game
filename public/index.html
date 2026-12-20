@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#060f0c" />
+  <title>Carrom Royal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="toast-container" aria-live="polite"></div>
+
+    <!-- SCREEN 1: ENTRY / AUTH -->
+    <section id="screen-entry" class="screen active">
+      <div class="entry-shell">
+        <div class="brand-emblem">
+          <div class="emblem-ring"><span class="emblem-star">✦</span></div>
+          <h1>CARROM <span>ROYAL</span></h1>
+        </div>
+
+        <div class="glass-card entry-card">
+          <button id="btn-guest-play" class="btn btn-gold btn-lg btn-block">Play as Guest</button>
+          <div class="divider"><span>OR</span></div>
+
+          <div class="auth-tabs" role="tablist">
+            <button class="tab-btn active" data-auth-tab="login">Login</button>
+            <button class="tab-btn" data-auth-tab="register">Register</button>
+          </div>
+
+          <form id="form-login" class="auth-form active" autocomplete="on">
+            <div class="field">
+              <input id="login-username" type="text" placeholder="Username or email" required />
+            </div>
+            <div class="field">
+              <input id="login-password" type="password" placeholder="Password" required />
+            </div>
+            <p id="login-error" class="form-error" hidden></p>
+            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+          </form>
+
+          <form id="form-register" class="auth-form" autocomplete="on">
+            <div class="field">
+              <input id="reg-username" type="text" minlength="3" maxlength="24" placeholder="Username" required />
+            </div>
+            <div class="field">
+              <input id="reg-email" type="email" placeholder="Email" required />
+            </div>
+            <div class="field">
+              <input id="reg-password" type="password" minlength="6" placeholder="Password" required />
+            </div>
+            <p id="reg-error" class="form-error" hidden></p>
+            <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: MAIN MENU -->
+    <section id="screen-menu" class="screen">
+      <header class="topbar">
+        <div class="brand-mini"><span class="mini-star">✦</span> CARROM <strong>ROYAL</strong></div>
+        <div class="profile-strip">
+          <div class="stat-pill"><span class="pill-icon">🪙</span><span id="menu-coins">100</span></div>
+          <div class="stat-pill"><span class="pill-icon">★</span><span><strong id="menu-level">1</strong></span></div>
+          <div class="user-chip">
+            <span id="menu-username">Player</span>
+            <span id="menu-badge" class="badge badge-guest">GUEST</span>
+          </div>
+          <button id="btn-sound-menu" class="icon-btn" title="Sound">🔊</button>
+          <button id="btn-logout" class="btn btn-ghost btn-sm">Logout</button>
+        </div>
+      </header>
+
+      <main class="menu-grid">
+        <div id="guest-upgrade-banner" class="upgrade-banner" hidden>
+          <span>Save your coins &amp; level permanently.</span>
+          <button id="btn-open-upgrade" class="btn btn-gold btn-sm">Upgrade</button>
+        </div>
+
+        <div class="mode-cards">
+          <article class="glass-card mode-card">
+            <div class="mode-tag">SINGLE PLAYER</div>
+            <h2>Play vs AI</h2>
+            <div class="difficulty-row">
+              <button class="diff-btn" data-diff="easy">Easy</button>
+              <button class="diff-btn active" data-diff="medium">Medium</button>
+              <button class="diff-btn" data-diff="hard">Hard</button>
+            </div>
+            <button id="btn-start-ai" class="btn btn-gold btn-block">Start Match</button>
+          </article>
+
+          <article class="glass-card mode-card">
+            <div class="mode-tag">REAL-TIME 1V1</div>
+            <h2>Play Online</h2>
+            <button id="btn-quick-online" class="btn btn-emerald btn-block">Quick Match</button>
+            <div class="room-actions">
+              <button id="btn-create-room" class="btn btn-outline btn-sm">Create Room</button>
+              <div class="join-room-group">
+                <input id="input-room-code" type="text" maxlength="6" placeholder="CODE" />
+                <button id="btn-join-room" class="btn btn-outline btn-sm">Join</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="secondary-actions">
+          <button id="btn-open-rewards" class="glass-card nav-tile">
+            <span class="tile-icon">🏆</span>
+            <div><h3>Rewards</h3></div>
+            <span id="rewards-badge" class="notify-dot" hidden>0</span>
+          </button>
+
+          <button id="btn-open-leaderboard" class="glass-card nav-tile">
+            <span class="tile-icon">📊</span>
+            <div><h3>Leaderboard</h3></div>
+          </button>
+        </div>
+      </main>
+    </section>
+
+    <!-- SCREEN 3: FULL-SCREEN PC & MOBILE ENHANCED GAMEPLAY -->
+    <section id="screen-game" class="screen">
+      <div class="game-fullscreen">
+        <!-- Live Ping Pill (Top Center) -->
+        <div class="ping-pill" id="ping-pill" title="Live Server Ping">
+          <span class="ping-dot" id="ping-dot"></span>
+          <span class="ping-value" id="ping-value">-- ms</span>
+        </div>
+
+        <!-- Minimal Floating Corner Controls (Icons Only) -->
+        <div class="floating-controls" aria-label="Game controls">
+          <button id="btn-sound-game" class="float-icon-btn" title="Sound" aria-label="Toggle Sound">🔊</button>
+          <button id="btn-fullscreen" class="float-icon-btn" title="Fullscreen" aria-label="Toggle Fullscreen">⛶</button>
+          <button id="btn-leave-match" class="float-icon-btn float-exit" title="Exit" aria-label="Leave Match">✕</button>
+        </div>
+
+        <!-- Minimal Floating Opponent Score Chip -->
+        <div class="score-chip chip-top" id="hud-top">
+          <div class="coin-avatar coin-black" id="top-avatar"></div>
+          <span class="score-num" id="top-player-score">0</span>
+          <span class="coins-badge" id="top-coins-left">9</span>
+          <span class="turn-timer" id="top-turn-timer" hidden>15s</span>
+          <span class="turn-dot"></span>
+        </div>
+
+        <!-- Queen Floating Indicator -->
+        <div id="queen-pill" class="queen-badge" hidden title="Queen">👑</div>
+
+        <!-- Full-Viewport Board Stage -->
+        <div class="board-stage">
+          <canvas id="carrom-canvas"></canvas>
+
+          <div id="reconnect-overlay" class="stage-overlay" hidden>
+            <div class="overlay-card">
+              <div class="spinner"></div>
+              <h3 id="reconnect-title">...</h3>
+              <p id="reconnect-msg"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Small Green Light (Bottom Left) when Shift+H Predictor is Active -->
+        <div id="predictor-light" class="predictor-light" hidden aria-label="Predictor enabled"></div>
+
+        <!-- Minimal Floating Player Score Chip with "YOU" label -->
+        <div class="score-chip chip-bottom" id="hud-bottom">
+          <span class="turn-dot"></span>
+          <span class="turn-timer" id="bottom-turn-timer" hidden>15s</span>
+          <span class="you-label">YOU</span>
+          <span class="coins-badge" id="bottom-coins-left">9</span>
+          <span class="score-num" id="bottom-player-score">0</span>
+          <div class="coin-avatar coin-white" id="bottom-avatar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL: WAITING -->
+    <div id="modal-waiting" class="modal" hidden>
+      <div class="glass-card modal-card text-center">
+        <div class="spinner"></div>
+        <h2 id="waiting-title">Finding Opponent...</h2>
+        <p id="waiting-subtitle"></p>
+        <div id="waiting-room-code-box" class="room-code-box" hidden>
+          <strong id="waiting-room-code">------</strong>
+        </div>
+        <button id="btn-cancel-wait" class="btn btn-outline">Cancel</button>
+      </div>
+    </div>
+
+    <!-- MODAL: RESULT -->
+    <div id="modal-result" class="modal" hidden>
+      <div class="glass-card modal-card text-center">
+        <div id="result-crown" class="result-crown">🏆</div>
+        <h2 id="result-title">Victory!</h2>
+        <p id="result-subtitle"></p>
+        <div class="result-scores">
+          <div>
+            <span id="res-p0-name">White</span>
+            <strong id="res-p0-score">0</strong>
+          </div>
+          <div class="vs-sep">VS</div>
+          <div>
+            <span id="res-p1-name">Black</span>
+            <strong id="res-p1-score">0</strong>
+          </div>
+        </div>
+        <div id="result-bonus" class="result-bonus">🪙 +100</div>
+        <div id="result-rewards" class="result-rewards" hidden></div>
+        <div class="modal-actions">
+          <button id="btn-play-again" class="btn btn-gold">Play Again</button>
+          <button id="btn-result-menu" class="btn btn-outline">Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: LEADERBOARD -->
+    <div id="modal-leaderboard" class="modal" hidden>
+      <div class="glass-card modal-card modal-wide">
+        <div class="modal-header">
+          <h2>📊 Leaderboard</h2>
+          <button class="icon-btn" data-close-modal="modal-leaderboard">✕</button>
+        </div>
+        <div id="leaderboard-list" class="leaderboard-list"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: REWARDS -->
+    <div id="modal-rewards" class="modal" hidden>
+      <div class="glass-card modal-card modal-wide">
+        <div class="modal-header">
+          <h2>🏆 Rewards</h2>
+          <button class="icon-btn" data-close-modal="modal-rewards">✕</button>
+        </div>
+        <div id="rewards-list" class="rewards-list"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: UPGRADE -->
+    <div id="modal-upgrade" class="modal" hidden>
+      <div class="glass-card modal-card">
+        <div class="modal-header">
+          <h2>Upgrade Account</h2>
+          <button class="icon-btn" data-close-modal="modal-upgrade">✕</button>
+        </div>
+        <form id="form-upgrade" class="auth-form active">
+          <div class="field"><input id="upg-username" type="text" minlength="3" maxlength="24" placeholder="Username" required /></div>
+          <div class="field"><input id="upg-email" type="email" placeholder="Email" required /></div>
+          <div class="field"><input id="upg-password" type="password" minlength="6" placeholder="Password" required /></div>
+          <p id="upg-error" class="form-error" hidden></p>
+          <button type="submit" class="btn btn-gold btn-block">Save Progress</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Socket.IO client served automatically by Node.js Socket.IO server -->
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- Shared deterministic engine -->
+  <script src="/shared/constants.js"></script>
+  <script src="/shared/physics.js"></script>
+  <script src="/shared/ai.js"></script>
+  <!-- Frontend modules -->
+  <script src="/js/audio.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/renderer.js"></script>
+  <script src="/js/onlineClient.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

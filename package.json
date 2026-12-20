@@ -1,0 +1,43 @@
+{
+  "name": "carrom-multiplayer-game",
+  "version": "1.0.0",
+  "description": "Carrom Royal \u2014 real-time multiplayer web Carrom game with AI opponent, deterministic physics, accounts, rewards, and leaderboard.",
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "test": "node tests/runTests.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.4.1",
+    "socket.io": "^4.7.5"
+  },
+  "homepage": "https://marwat-12.github.io/Carrom-Multiplayer-Game/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/marwat-12/Carrom-Multiplayer-Game.git"
+  },
+  "bugs": {
+    "url": "https://github.com/marwat-12/Carrom-Multiplayer-Game/issues"
+  },
+  "keywords": [
+    "carrom",
+    "multiplayer-game",
+    "socket.io",
+    "nodejs",
+    "express",
+    "canvas-game",
+    "ai-opponent",
+    "web-game"
+  ],
+  "author": "Mudassir Ghazi and Shamas Ahmed"
+}
