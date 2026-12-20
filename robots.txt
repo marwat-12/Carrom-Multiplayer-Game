@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://marwat-12.github.io/Carrom-Multiplayer-Game/sitemap.xml
