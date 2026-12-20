@@ -1,6 +1,7 @@
 services:
   - type: web
-    name: carrom-multiplayer
+    name: carrom-multiplayer-sg
+    region: singapore
     runtime: node
     plan: free
     buildCommand: npm install

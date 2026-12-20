@@ -6,13 +6,13 @@
 
 ### Carrom Royal — a real-time, web-based Carrom experience with AI, online 1v1, accounts, rewards, and a leaderboard.
 
-[![Play Online Multiplayer](https://img.shields.io/badge/🌐_PLAY_ONLINE_MULTIPLAYER-Render-047857?style=for-the-badge)](https://carrom-multiplayer-lgvd.onrender.com)
+[![Play Online Multiplayer](https://img.shields.io/badge/🌐_PLAY_ONLINE_MULTIPLAYER-Render-047857?style=for-the-badge)](https://carrom-multiplayer-sg.onrender.com)
 [![Play Live Demo](https://img.shields.io/badge/▶_INSTANT_AI_DEMO-GitHub_Pages-2563eb?style=for-the-badge)](https://marwat-12.github.io/Carrom-Multiplayer-Game/)
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Socket.IO](https://img.shields.io/badge/Socket.IO-Real--time_1v1-010101?style=for-the-badge&logo=socket.io&logoColor=white)](https://socket.io/)
 [![Tests](https://img.shields.io/badge/Core_Tests-9_Passing-2563eb?style=for-the-badge)](tests/runTests.js)
 
-**[🌐 Play online multiplayer](https://carrom-multiplayer-lgvd.onrender.com)** ·
+**[🌐 Play online multiplayer](https://carrom-multiplayer-sg.onrender.com)** ·
 **[▶ Instant AI demo](https://marwat-12.github.io/Carrom-Multiplayer-Game/)** ·
 **[📄 SRS](docs/Carrom_Multiplayer_SRS.pdf)** ·
 **[🏗️ SDD](docs/Carrom_Multiplayer_SDD_Updated.pdf)** ·
@@ -21,7 +21,7 @@
 
 </div>
 
-> **Play online:** The full Node.js + Socket.IO server is live on Render at **[carrom-multiplayer-lgvd.onrender.com](https://carrom-multiplayer-lgvd.onrender.com)** for Quick Match, private rooms, accounts, rewards, and leaderboard. GitHub Pages also hosts the static instant-play build for **Guest + Play vs AI** with no installation. The free Render service may take a short while to wake after inactivity.
+> **Play online:** The full Node.js + Socket.IO server is live on Render at **[carrom-multiplayer-sg.onrender.com](https://carrom-multiplayer-sg.onrender.com)** for Quick Match, private rooms, accounts, rewards, and leaderboard. GitHub Pages also hosts the static instant-play build for **Guest + Play vs AI** with no installation. The free Render service may take a short while to wake after inactivity.
 
 ---
 
@@ -74,7 +74,7 @@
 
 ## 🎮 How to Play
 
-1. Open the **[online multiplayer game](https://carrom-multiplayer-lgvd.onrender.com)** for Quick Match and private rooms, or the **[instant AI demo](https://marwat-12.github.io/Carrom-Multiplayer-Game/)**.
+1. Open the **[online multiplayer game](https://carrom-multiplayer-sg.onrender.com)** for Quick Match and private rooms, or the **[instant AI demo](https://marwat-12.github.io/Carrom-Multiplayer-Game/)**.
 2. Click **Play as Guest**.
 3. Choose **Easy**, **Medium**, or **Hard**, then click **Start Match**.
 4. Drag the striker left or right along your baseline to position it.
@@ -204,7 +204,7 @@ Leave `MONGODB_URI` empty for instant zero-config testing. Add a MongoDB Atlas c
 | Target | Best for | Guide |
 | --- | --- | --- |
 | **GitHub Pages** | Public live demo, Guest + AI | Automatic from this repository |
-| **Render** | **[Live full online multiplayer](https://carrom-multiplayer-lgvd.onrender.com)** with the included `render.yaml` | [Deployment Guide](docs/DEPLOYMENT.md#render-full-multiplayer) |
+| **Render** | **[Live full online multiplayer](https://carrom-multiplayer-sg.onrender.com)** with the included `render.yaml` | [Deployment Guide](docs/DEPLOYMENT.md#render-full-multiplayer) |
 | **Docker** | Portable full-server deployment | [Deployment Guide](docs/DEPLOYMENT.md#docker) |
 | **Windows VPS / RDP** | PM2, auto-start, and Cloudflare Tunnel link | [Deployment Guide](docs/DEPLOYMENT.md#windows-vps--rdp) |
 | **Linux VPS + Nginx** | Custom domain and reverse proxy | [Deployment Guide](docs/DEPLOYMENT.md#linux-vps-with-nginx) |
@@ -340,7 +340,7 @@ These items are recorded as future considerations in the SRS and are outside Ver
 
 ### ⭐ If you enjoyed the game, consider starring the repository.
 
-**[🌐 Play Carrom Royal Online](https://carrom-multiplayer-lgvd.onrender.com)** · **[▶ Instant AI Demo](https://marwat-12.github.io/Carrom-Multiplayer-Game/)**
+**[🌐 Play Carrom Royal Online](https://carrom-multiplayer-sg.onrender.com)** · **[▶ Instant AI Demo](https://marwat-12.github.io/Carrom-Multiplayer-Game/)**
 
 Made with JavaScript, Canvas, Node.js, and Socket.IO.
 

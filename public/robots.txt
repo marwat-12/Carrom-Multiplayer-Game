@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://carrom-multiplayer-lgvd.onrender.com/sitemap.xml
+Sitemap: https://carrom-multiplayer-sg.onrender.com/sitemap.xml
