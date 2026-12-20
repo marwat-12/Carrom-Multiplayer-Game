@@ -29,7 +29,11 @@
 
 <div align="center">
 
-[![Carrom Royal trailer preview — pocket the queen and cover with your coin](assets/trailer-preview.gif)](assets/trailer.mp4)
+
+
+https://github.com/user-attachments/assets/dfe70ef3-9819-4b7b-96c9-76ce531550b9
+
+
 
 **[▶ Watch the full 25-second Carrom Royal trailer](assets/trailer.mp4)** — slide the striker, line up your shot, pocket the queen, and cover with your coin for +50 bonus points.
 
