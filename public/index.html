@@ -129,6 +129,11 @@
             <span class="tile-icon">📊</span>
             <div><h3>Leaderboard</h3></div>
           </button>
+
+          <button id="btn-open-trailer" class="glass-card nav-tile trailer-tile">
+            <span class="tile-icon">🎬</span>
+            <div><h3>Watch Trailer</h3></div>
+          </button>
         </div>
       </main>
     </section>
@@ -190,6 +195,18 @@
     </section>
 
     <!-- MODAL: WAITING -->
+    <div id="modal-trailer" class="modal" hidden>
+      <div class="glass-card modal-card modal-wide">
+        <div class="modal-header">
+          <h2>🎬 Carrom Royal Trailer</h2>
+          <button class="icon-btn" id="btn-close-trailer" aria-label="Close trailer">✕</button>
+        </div>
+        <video id="trailer-video" class="trailer-video" controls preload="none" poster="/assets/trailer-poster.jpg" playsinline>
+          <source src="/assets/trailer.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+
     <div id="modal-waiting" class="modal" hidden>
       <div class="glass-card modal-card text-center">
         <div class="spinner"></div>

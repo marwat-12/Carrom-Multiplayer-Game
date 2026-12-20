@@ -791,6 +791,18 @@
     showScreen('screen-menu');
   });
 
+  $('btn-open-trailer').addEventListener('click', () => {
+    showModal('modal-trailer');
+    const video = $('trailer-video');
+    if (video) video.play().catch(() => {});
+  });
+
+  $('btn-close-trailer').addEventListener('click', () => {
+    const video = $('trailer-video');
+    if (video) video.pause();
+    hideModal('modal-trailer');
+  });
+
   $('btn-open-leaderboard').addEventListener('click', async () => {
     const list = $('leaderboard-list');
     list.innerHTML = '';
