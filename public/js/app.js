@@ -24,6 +24,7 @@
     ],
     pendingAuthoritativeState: null,
     pendingOnlineMatchOver: null,
+    predictedOwnShot: false,
     inOnlineMatch: false,
     rafId: null,
     aiTimeoutId: null,
@@ -55,11 +56,25 @@
   }
 
   // Initialize upgraded renderer with 2-stage baseline slide callback
+  let lastStrikerEmitAt = 0;
+  let pendingStrikerEmit = null;
   const renderer = new window.CarromRenderer($('carrom-canvas'), {
     onShoot: handleLocalShoot,
     onStrikerSlide: (logicalX, isValid) => {
-      if (state.mode === 'ONLINE' && isValid) {
+      if (state.mode !== 'ONLINE' || !isValid) return;
+      // Throttle to ~25 updates/sec with a trailing send, so dragging the
+      // striker does not flood the socket with a packet per pointermove.
+      const now = performance.now();
+      const send = () => {
+        lastStrikerEmitAt = performance.now();
+        pendingStrikerEmit = null;
         online.emit('position_striker', { strikerX: logicalX });
+      };
+      if (now - lastStrikerEmitAt >= 40) {
+        if (pendingStrikerEmit) { clearTimeout(pendingStrikerEmit); pendingStrikerEmit = null; }
+        send();
+      } else if (!pendingStrikerEmit) {
+        pendingStrikerEmit = setTimeout(send, 40 - (now - lastStrikerEmitAt));
       }
     }
   });
@@ -109,11 +124,29 @@
     shot_executed({ shot, authoritativeState, turnDeadline }) {
       if (!state.game) return;
       stopTurnTimer();
+      renderer.setInteractive(false);
+      const isOwnPredictedShot = state.predictedOwnShot && shot.side === state.yourSide;
+      state.predictedOwnShot = false;
+      if (isOwnPredictedShot && state.game.status === 'SIMULATING') {
+        // Own shot already animating locally (client prediction); the
+        // authoritative snapshot is applied when the animation resolves.
+        state.pendingAuthoritativeState = authoritativeState;
+        state.pendingTurnDeadline = turnDeadline || null;
+        return;
+      }
+      if (isOwnPredictedShot) {
+        // Local animation finished before the server replied: reconcile now.
+        state.pendingAuthoritativeState = null;
+        state.pendingTurnDeadline = null;
+        state.game.loadState(authoritativeState);
+        syncGameHUD();
+        startTurnTimer(turnDeadline || null);
+        return;
+      }
       state.pendingAuthoritativeState = authoritativeState;
       state.pendingTurnDeadline = turnDeadline || null;
       state.game.placeStrikerSafely(shot.strikerX);
       state.game.shoot(shot.strikerX, shot.angle, shot.power);
-      renderer.setInteractive(false);
     },
     turn_timeout({ timedOutSide, authoritativeState, turnDeadline }) {
       if (!state.game) return;
@@ -225,11 +258,18 @@
 
   function startGameLoop() {
     if (state.rafId) cancelAnimationFrame(state.rafId);
+    let lastFrameAt = performance.now();
+    let physicsAccumulatorMs = 0;
+    const PHYSICS_STEP_MS = 1000 / 60;
 
     const tick = () => {
       if (!state.game) return;
+      const now = performance.now();
+      physicsAccumulatorMs = Math.min(physicsAccumulatorMs + (now - lastFrameAt), PHYSICS_STEP_MS * 4);
+      lastFrameAt = now;
 
-      if (state.game.status === 'SIMULATING') {
+      while (state.game.status === 'SIMULATING' && physicsAccumulatorMs >= PHYSICS_STEP_MS) {
+        physicsAccumulatorMs -= PHYSICS_STEP_MS;
         const step = state.game.stepFrame();
         handlePhysicsFX(step.events);
 
@@ -441,6 +481,15 @@
     if (state.mode === 'ONLINE') {
       renderer.setInteractive(false);
       online.emit('shoot', { strikerX, angle, power });
+      // Client-side prediction: animate instantly with the same deterministic
+      // physics instead of waiting a full network round-trip to the server.
+      // The server snapshot still reconciles the final state.
+      const predicted = state.game.shoot(strikerX, angle, power);
+      state.predictedOwnShot = Boolean(predicted && predicted.ok);
+      if (state.predictedOwnShot) {
+        stopTurnTimer();
+        syncGameHUD();
+      }
       return;
     }
 

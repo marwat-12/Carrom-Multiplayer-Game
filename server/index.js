@@ -47,8 +47,14 @@ app.use('/api/rewards', rewardRoutes);
 app.use('/api/matches', matchRoutes);
 
 // Serve shared deterministic physics/constants/AI scripts & static frontend
-app.use('/shared', express.static(path.join(__dirname, '..', 'shared')));
-app.use(express.static(path.join(__dirname, '..', 'public')));
+const staticOptions = {
+  maxAge: '1h',
+  setHeaders(res, filePath) {
+    if (filePath.endsWith('.html')) res.setHeader('Cache-Control', 'no-cache');
+  }
+};
+app.use('/shared', express.static(path.join(__dirname, '..', 'shared'), staticOptions));
+app.use(express.static(path.join(__dirname, '..', 'public'), staticOptions));
 
 // SPA fallback
 app.get('*', (_req, res) => {
