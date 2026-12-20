@@ -794,7 +794,12 @@
   $('btn-open-trailer').addEventListener('click', () => {
     showModal('modal-trailer');
     const video = $('trailer-video');
-    if (video) video.play().catch(() => {});
+    if (video) {
+      video.muted = false;
+      video.volume = 1;
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    }
   });
 
   $('btn-close-trailer').addEventListener('click', () => {
